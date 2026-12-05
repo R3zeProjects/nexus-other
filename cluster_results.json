@@ -1,0 +1,111 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "physical_hosts": 1,
+  "expert_processes": 4,
+  "epochs": 35,
+  "repeats": 5,
+  "samples": 4000,
+  "local_accuracy": 0.89675,
+  "local_median_ms": 0.3713220000918227,
+  "weight_bytes_per_expert": [
+    1796,
+    1796,
+    1796,
+    1796
+  ],
+  "node_rss_bytes": [
+    99700736,
+    99446784,
+    99442688,
+    99442688
+  ],
+  "measurements": {
+    "unlimited_raw": {
+      "median_ms": 2.527178000036656,
+      "samples_ms": [
+        2.681596999991598,
+        2.4076709999008017,
+        2.527178000036656,
+        2.3687689999860595,
+        2.963910999824293
+      ],
+      "median_sent_bytes": 192408,
+      "median_received_bytes": 16408,
+      "accuracy": 0.89675
+    },
+    "unlimited_adaptive": {
+      "median_ms": 2.369272000123601,
+      "samples_ms": [
+        5.978249000008873,
+        2.2481800001514785,
+        2.369272000123601,
+        2.1834729998317925,
+        2.429333999998562
+      ],
+      "median_sent_bytes": 192408,
+      "median_received_bytes": 16408,
+      "accuracy": 0.89675
+    },
+    "limited_10_mbps_raw": {
+      "median_ms": 156.85392699992917,
+      "samples_ms": [
+        157.0194769999489,
+        156.64543199977743,
+        157.4002649999784,
+        156.37502600020525,
+        156.85392699992917
+      ],
+      "median_sent_bytes": 193224,
+      "median_received_bytes": 17224,
+      "accuracy": 0.89675
+    },
+    "limited_10_mbps": {
+      "median_ms": 151.894620000121,
+      "samples_ms": [
+        151.81638800004293,
+        156.20665199980976,
+        151.69399599994904,
+        152.26827900005446,
+        151.894620000121
+      ],
+      "median_sent_bytes": 186401,
+      "median_received_bytes": 16866,
+      "accuracy": 0.89675
+    },
+    "limited_1_mbps_raw": {
+      "median_ms": 1645.098950000147,
+      "samples_ms": [
+        1635.2105870000742,
+        1645.098950000147,
+        1645.188576999999,
+        1632.0953439999357,
+        1648.8396150000426
+      ],
+      "median_sent_bytes": 203220,
+      "median_received_bytes": 27220,
+      "accuracy": 0.89675
+    },
+    "limited_1_mbps": {
+      "median_ms": 1578.3384230001047,
+      "samples_ms": [
+        1563.2877860000463,
+        1578.3384230001047,
+        1584.920233000048,
+        1592.97196600005,
+        1565.4770339999686
+      ],
+      "median_sent_bytes": 196487,
+      "median_received_bytes": 26914,
+      "accuracy": 0.89675
+    }
+  },
+  "cli": {
+    "rows": 4000,
+    "sent_bytes": 192408,
+    "received_bytes": 16816,
+    "accuracy": 0.89675
+  },
+  "checks": "PASS"
+}

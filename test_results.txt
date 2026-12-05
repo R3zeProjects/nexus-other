@@ -1,0 +1,26 @@
+test_budgets_and_network_policy (test_nodes.NodeTests.test_budgets_and_network_policy) ... ok
+test_disconnect_after_success (test_nodes.NodeTests.test_disconnect_after_success) ... ok
+test_malformed_and_oversized_frames (test_nodes.NodeTests.test_malformed_and_oversized_frames) ... ok
+test_multiple_nodes_and_order (test_nodes.NodeTests.test_multiple_nodes_and_order) ... ok
+test_one_worker_multiple_experts (test_nodes.NodeTests.test_one_worker_multiple_experts) ... ok
+test_rate_limit_and_traffic (test_nodes.NodeTests.test_rate_limit_and_traffic) ... ok
+test_replay_rejected (test_nodes.NodeTests.test_replay_rejected) ... ok
+test_replica_failover_and_version (test_nodes.NodeTests.test_replica_failover_and_version) ... ok
+test_tls_verified_peer (test_nodes.NodeTests.test_tls_verified_peer) ... ok
+test_weight_roundtrip_and_immutable (test_nodes.NodeTests.test_weight_roundtrip_and_immutable) ... ok
+test_wrong_key_and_invalid_inputs (test_nodes.NodeTests.test_wrong_key_and_invalid_inputs) ... ok
+test_aggregate_pacing (test_nodes.OptimizationTests.test_aggregate_pacing) ... ok
+test_batch_adaptation (test_nodes.OptimizationTests.test_batch_adaptation) ... ok
+test_compression_policy_and_replica_backoff (test_nodes.OptimizationTests.test_compression_policy_and_replica_backoff) ... ok
+test_lossless_and_bounded_compression (test_nodes.OptimizationTests.test_lossless_and_bounded_compression) ... ok
+test_batch_matches_local_and_keeps_order (test_runtime.RuntimeTests.test_batch_matches_local_and_keeps_order) ... ok
+test_empty_batch (test_runtime.RuntimeTests.test_empty_batch) ... ok
+test_invalid_input_rejected (test_runtime.RuntimeTests.test_invalid_input_rejected) ... ok
+test_weight_round_trip (test_runtime.RuntimeTests.test_weight_round_trip) ... ok
+test_wrong_expert_rejected (test_runtime.RuntimeTests.test_wrong_expert_rejected) ... ok
+test_wrong_key_rejected (test_runtime.RuntimeTests.test_wrong_key_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.713s
+
+OK
