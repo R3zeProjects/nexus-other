@@ -47,3 +47,38 @@ The numbers above are retained from the original project documentation; they wer
 7. Test a preliminary threshold of 97% relative quality retention, then pursue quality parity and superiority at lower resource cost.
 
 Physical distributed inference, the shared backbone, and the Data Flywheel are not implemented yet. The reported results on shared patterns are worse than the dense baseline, and local dense inference is faster. Statistical superiority in prediction accuracy has not been established.
+
+## Runnable distributed runtime
+
+The runtime is separate from the benchmark. Each expert can run as an independent server on a different computer. The client groups samples by task ID, dispatches independent batches concurrently, and restores the original output order.
+
+### Setup
+
+```bash
+python -m pip install -r requirements.txt
+python nexus_runtime.py train --output models --epochs 35
+python -m unittest discover -s tests -v
+```
+
+Generate a high-entropy shared key with `python -c "import secrets; print(secrets.token_hex(32))"`. Set the resulting value as the environment variable `NEXUS_AUTH_KEY` on every participating computer. Never commit the key.
+
+Open four terminals with that environment variable configured and run one command per terminal:
+
+```bash
+python nexus_runtime.py serve --expert 0 --model models/expert-0.npz --listen 127.0.0.1:8001
+python nexus_runtime.py serve --expert 1 --model models/expert-1.npz --listen 127.0.0.1:8002
+python nexus_runtime.py serve --expert 2 --model models/expert-2.npz --listen 127.0.0.1:8003
+python nexus_runtime.py serve --expert 3 --model models/expert-3.npz --listen 127.0.0.1:8004
+```
+
+In another terminal with the same key:
+
+```bash
+python nexus_runtime.py predict --input models/sample.npz --endpoints 127.0.0.1:8001 127.0.0.1:8002 127.0.0.1:8003 127.0.0.1:8004
+```
+
+For separate computers, copy the corresponding trained model file and project sources to each computer, bind each server to its private network interface, and replace the client endpoints with the actual private addresses. Use only a trusted isolated network or an encrypted VPN. HMAC authenticates messages but does not encrypt data or prevent replay of inference requests. Do not expose the prototype directly to the public Internet.
+
+The binary protocol includes version checks, request identifiers, authentication tags, bounded frames, socket timeouts, and expert ID validation. The prototype uses known task IDs, not learned routing. It has no automatic failover, model registry, or collective training. The six runtime unit tests passed on local TCP loopback; separate physical computers have not been tested.
+
+The original benchmark remains unchanged.
